@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,183 +9,257 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
 
   <style>
-  :root {
-    --bg: #f3d0c6;
-    --paper: #fff5e8;
-    --card: #fffaf0;
-    --ink: #2d241f;
-    --muted: #7a6d65;
-    --accent: #6d9b8e;
-    --line: #e7c4b8;
-    --shadow: 0 8px 18px rgba(90, 60, 45, .08);
-  }
+    :root {
+      --bg: #f3d0c6;
+      --paper: #fff5e8;
+      --card: #fffaf0;
+      --ink: #2d241f;
+      --muted: #7a6d65;
+      --accent: #6d9b8e;
+      --line: #e7c4b8;
+      --shadow: 0 8px 18px rgba(90, 60, 45, .08);
+    }
 
-  * {
-    box-sizing: border-box;
-  }
+    * {
+      box-sizing: border-box;
+    }
 
-  body {
-    margin: 0;
-    font-family: Inter, system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-  }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      isolation: isolate;
+    }
 
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: rgba(243, 208, 198, .92);
-    backdrop-filter: blur(12px);
-  }
+    /* Animated liquid background */
 
-  .wrap {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 22px 16px 28px;
-  }
+    #liquid-intro {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--paper);
+      overflow: hidden;
+      pointer-events: none;
+    }
 
-  .eyebrow {
-    text-transform: uppercase;
-    letter-spacing: .15em;
-    font-size: 1rem;
-    color: var(--accent);
-    font-weight: 800;
-    margin-bottom: 8px;
-  }
+    #liquid-intro svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
 
-  h1 {
-    margin: 0 0 18px;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(2.3rem, 9vw, 3.8rem);
-    line-height: .92;
-    letter-spacing: -.03em;
-    font-weight: 700;
-  }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(243, 208, 198, .92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background .8s ease;
+    }
 
-  .controls {
-    display: flex;
-    align-items: center;
-  }
+    body.liquid-playing header {
+      background: rgba(255, 245, 232, .15);
+    }
 
-  #search {
-    width: 100%;
-    padding: 14px 16px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--paper);
-    color: var(--ink);
-    font: inherit;
-    box-shadow: inset 0 1px 2px rgba(0,0,0,.03);
-  }
-
-  #search:focus {
-    outline: 3px solid rgba(109,155,142,.18);
-    border-color: var(--accent);
-    background: #fffdf8;
-  }
-
-  .count {
-    display: none;
-  }
-
-  main.wrap {
-    padding-top: 20px;
-  }
-
-  .list {
-    display: grid;
-    gap: 10px;
-  }
-
-  .wine {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 16px;
-    align-items: center;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 12px 15px;
-    box-shadow: var(--shadow);
-  }
-
-  .name {
-    font-size: 1rem;
-    line-height: 1.3;
-    font-weight: 600;
-    letter-spacing: -.01em;
-  }
-
-  .price {
-    min-width: 78px;
-    text-align: right;
-    font-size: 1rem;
-    font-weight: 900;
-    color: var(--accent);
-  }
-
-  .status {
-    color: var(--muted);
-    padding: 18px 4px;
-  }
-
-  .note {
-    margin-top: 18px;
-    text-align: center;
-    color: var(--muted);
-    font-size: .78rem;
-  }
-
-  .wine {
-    transition: transform .15s ease;
-  }
-
-  .wine:hover {
-    transform: translateY(-1px);
-  }
-
-  @media (max-width: 420px) {
     .wrap {
-      padding: 20px 13px 26px;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 22px 16px 28px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.3rem, 9vw, 3.8rem);
+      line-height: .92;
+      letter-spacing: -.03em;
+      font-weight: 700;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+    }
+
+    #search {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.03);
+    }
+
+    #search:focus {
+      outline: 3px solid rgba(109,155,142,.18);
+      border-color: var(--accent);
+      background: #fffdf8;
+    }
+
+    .count {
+      display: none;
     }
 
     main.wrap {
-      padding-top: 18px;
+      padding-top: 20px;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
     }
 
     .wine {
-      border-radius: 13px;
-      padding: 12px 13px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 15px;
+      box-shadow: var(--shadow);
+      transition: transform .15s ease;
     }
 
-    .name,
-    .price {
-      font-size: .96rem;
+    .wine:hover {
+      transform: translateY(-1px);
     }
-  }
-</style>
+
+    .name {
+      font-size: 1rem;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+
+    .price {
+      min-width: 78px;
+      text-align: right;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .status {
+      color: var(--muted);
+      padding: 18px 4px;
+    }
+
+    .note {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    @media (max-width: 420px) {
+      .wrap {
+        padding: 20px 13px 26px;
+      }
+
+      main.wrap {
+        padding-top: 18px;
+      }
+
+      .wine {
+        border-radius: 13px;
+        padding: 12px 13px;
+      }
+
+      .name,
+      .price {
+        font-size: .96rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #liquid-intro {
+        display: none;
+      }
+
+      header,
+      .wine {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
+
+  <!-- Animated liquid background -->
+
+  <div id="liquid-intro" aria-hidden="true">
+    <svg viewBox="0 0 400 800"
+         preserveAspectRatio="none">
+
+      <path id="liquid-back"
+            fill="#e7b6aa"
+            opacity="0.4"/>
+
+      <path id="liquid-front"
+            fill="#f3d0c6"/>
+
+    </svg>
+  </div>
+
   <header>
     <div class="wrap">
-      <div class="eyebrow">Ross Island Grocery & Café</div>
+
+      <div class="eyebrow">
+        Ross Island Grocery &amp; Café
+      </div>
+
       <h1>Wine List</h1>
+
       <div class="controls">
-        <input id="search" type="search" placeholder="Search wines…" autocomplete="off" />
+        <input
+          id="search"
+          type="search"
+          placeholder="Search wines…"
+          aria-label="Search wines"
+          autocomplete="off"
+        />
+
         <div id="count" class="count"></div>
       </div>
+
     </div>
   </header>
 
   <main class="wrap">
-    <div id="status" class="status">Loading wine list…</div>
+
+    <div id="status" class="status">
+      Loading wine list…
+    </div>
+
     <div id="list" class="list"></div>
-    <div class="note">Prices update from the Google Sheet.</div>
+
+    <div class="note">
+      Prices update from the Google Sheet.
+    </div>
+
   </main>
 
   <script>
+
+    /* GOOGLE SHEET CONNECTION */
+
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRSxrcKWsspwHV831eepagyuMCEfR_vivP_pHWlB34wEDjJm4D4xd-mjiidigPsS9U4YeJW5OTBz_rw/pub?gid=775071093&single=true&output=csv";
 
     const list = document.getElementById("list");
@@ -195,33 +270,53 @@
     let wines = [];
 
     function parseCSV(text) {
+
       const rows = [];
       let row = [];
       let cell = "";
       let inQuotes = false;
 
       for (let i = 0; i < text.length; i++) {
+
         const char = text[i];
         const next = text[i + 1];
 
         if (char === '"' && inQuotes && next === '"') {
+
           cell += '"';
           i++;
+
         } else if (char === '"') {
+
           inQuotes = !inQuotes;
+
         } else if (char === "," && !inQuotes) {
+
           row.push(cell);
           cell = "";
-        } else if ((char === "\n" || char === "\r") && !inQuotes) {
+
+        } else if (
+          (char === "\n" || char === "\r")
+          && !inQuotes
+        ) {
+
           if (cell || row.length) {
+
             row.push(cell);
             rows.push(row);
+
             row = [];
             cell = "";
           }
-          if (char === "\r" && next === "\n") i++;
+
+          if (char === "\r" && next === "\n") {
+            i++;
+          }
+
         } else {
+
           cell += char;
+
         }
       }
 
@@ -234,7 +329,9 @@
     }
 
     function render(filter = "") {
+
       const query = filter.trim().toLowerCase();
+
       const matches = wines.filter(wine =>
         wine.name.toLowerCase().includes(query)
       );
@@ -242,8 +339,10 @@
       list.innerHTML = "";
 
       if (!matches.length) {
+
         status.textContent = "No matching wines.";
         count.textContent = "";
+
         return;
       }
 
@@ -251,6 +350,7 @@
       count.textContent = "";
 
       for (const wine of matches) {
+
         const item = document.createElement("div");
         item.className = "wine";
 
@@ -264,14 +364,20 @@
 
         item.appendChild(name);
         item.appendChild(price);
+
         list.appendChild(item);
       }
     }
 
     async function loadWineList() {
+
       try {
+
         const response = await fetch(CSV_URL);
-        if (!response.ok) throw new Error("Could not load CSV");
+
+        if (!response.ok) {
+          throw new Error("Could not load CSV");
+        }
 
         const csv = await response.text();
         const rows = parseCSV(csv).slice(1);
@@ -283,14 +389,170 @@
           }))
           .filter(wine => wine.name && wine.price);
 
-        render();
+        render(search.value);
+
       } catch (error) {
-        status.textContent = "Could not load wine list. Check the CSV URL.";
+
+        status.textContent =
+          "Could not load wine list. Check the CSV URL.";
+
       }
     }
 
-    search.addEventListener("input", () => render(search.value));
+    search.addEventListener("input", () => {
+      render(search.value);
+    });
+
     loadWineList();
+
+
+    /* LIQUID BACKGROUND ANIMATION */
+
+    (() => {
+
+      const intro = document.getElementById(
+        "liquid-intro"
+      );
+
+      const front = document.getElementById(
+        "liquid-front"
+      );
+
+      const back = document.getElementById(
+        "liquid-back"
+      );
+
+      /* Animation settings */
+
+      const duration = 8000;
+      const waveHeight = 65;
+      const waveSpeed = 1.3;
+      const rippleSpeed = 0.9;
+
+      let start = null;
+      let alreadyPlayed = false;
+
+      try {
+
+        alreadyPlayed =
+          sessionStorage.getItem("wineIntroPlayed")
+          === "true";
+
+      } catch (error) {}
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (alreadyPlayed || reducedMotion) {
+
+        intro.remove();
+        return;
+
+      }
+
+      document.body.classList.add("liquid-playing");
+
+      function wave(level, amplitude, time, phase) {
+
+        let path = "";
+
+        for (let x = 0; x <= 400; x += 4) {
+
+          const y = level
+
+            + Math.sin(
+                x * 0.012
+                + time * waveSpeed
+                + phase
+              ) * amplitude
+
+            + Math.sin(
+                x * 0.025
+                - time * rippleSpeed
+              ) * amplitude * 0.25;
+
+          path += (x === 0 ? "M" : "L")
+            + x + "," + y + " ";
+
+        }
+
+        return path + "L400,800 L0,800 Z";
+
+      }
+
+      function animate(now) {
+
+        if (start === null) {
+          start = now;
+        }
+
+        const elapsed = now - start;
+        const t = elapsed / 1000;
+
+        const p = Math.min(
+          elapsed / duration, 1
+        );
+
+        const level = 860 - p * 940;
+
+        const amplitude =
+          waveHeight * Math.sin(Math.PI * p);
+
+        back.setAttribute(
+          "d",
+          wave(
+            level - 15,
+            amplitude * 0.8,
+            t,
+            2
+          )
+        );
+
+        front.setAttribute(
+          "d",
+          wave(
+            level,
+            amplitude,
+            t,
+            0
+          )
+        );
+
+        if (p < 1) {
+
+          requestAnimationFrame(animate);
+
+        } else {
+
+          finish();
+
+        }
+      }
+
+      function finish() {
+
+        document.body.classList.remove(
+          "liquid-playing"
+        );
+
+        intro.remove();
+
+        try {
+
+          sessionStorage.setItem(
+            "wineIntroPlayed", "true"
+          );
+
+        } catch (error) {}
+
+      }
+
+      requestAnimationFrame(animate);
+
+    })();
+
   </script>
+
 </body>
 </html>
