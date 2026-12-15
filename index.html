@@ -197,6 +197,7 @@
         transition: none;
       }
     }
+      .producer { font-weight: 600; }
   </style>
 </head>
 
@@ -358,7 +359,16 @@
 
         const name = document.createElement("div");
         name.className = "name";
-        name.textContent = wine.name;
+        const dashIndex = wine.name.search(/[–—]/);
+        if (dashIndex !== -1) {
+          const producer = document.createElement("span");
+          producer.className = "producer";
+          producer.textContent = wine.name.slice(0, dashIndex).trim();
+          name.appendChild(producer);
+          name.appendChild(document.createTextNode(" " + wine.name.slice(dashIndex)));
+        } else {
+          name.textContent = wine.name;
+        }
 
         const price = document.createElement("div");
         price.className = "price";
